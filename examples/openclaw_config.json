@@ -1,0 +1,24 @@
+{
+  "_comment": "Drop-in OpenClaw MCP Registry config. Add this to your OpenClaw config under 'mcps'. After hiveguard-mcp-serve is running on 127.0.0.1:7301, OpenClaw will discover the tools automatically.",
+
+  "mcps": {
+    "hiveguard-secured-agent": {
+      "url": "http://127.0.0.1:7301/mcp",
+      "transport": "http",
+      "description": "HiveGuard-wrapped agent (Mode A) + security gateway primitives (Mode B). Provides health, lifecycle_state, audit_log_recent, invariant_inventory, plus any agent-exposed tools and the gateway tools (fetch_url_safe, hash_data, validate_input, scrub_output)."
+    }
+  },
+
+  "_authenticated_example": {
+    "_comment": "If your hiveguard-mcp-serve is bound to a non-loopback address, it requires a bearer token. Configure it like this:",
+    "mcps": {
+      "hiveguard-remote": {
+        "url": "https://hiveguard-mcp.example.com/mcp",
+        "transport": "http",
+        "headers": {
+          "Authorization": "Bearer ${env:HIVEGUARD_MCP_TOKEN}"
+        }
+      }
+    }
+  }
+}
